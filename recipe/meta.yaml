@@ -1,5 +1,5 @@
 {% set name = "kangas" %}
-{% set version = "2.4.7" %}
+{% set version = "2.4.12" %}
 
 package:
   name: {{ name|lower }}
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://github.com/comet-ml/kangas/archive/{{ version }}.tar.gz
-  sha256: d8bb66316d7eff1a36483f22d6d071d21779e14259866715c3ff28e91361a1a6
+  sha256: 5f77f0aeff8fcfd59d60fb13b97360ade3420ff09809a31b20f484aecace74e7
 
 build:
   entry_points:
@@ -16,7 +16,7 @@ build:
   script:
     - cd backend
     - {{ PYTHON }} -m pip install . -vv
-  number: 1
+  number: 0
 
 requirements:
   host:

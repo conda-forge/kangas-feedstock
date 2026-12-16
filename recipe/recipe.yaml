@@ -1,0 +1,83 @@
+schema_version: 1
+
+context:
+  name: kangas
+  version: "2.4.12"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/comet-ml/kangas/archive/${{ version }}.tar.gz
+  sha256: 5f77f0aeff8fcfd59d60fb13b97360ade3420ff09809a31b20f484aecace74e7
+
+build:
+  number: 1
+  noarch: python
+  script:
+    - cd backend
+    - ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - kangas = kangas.cli:main
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - pillow
+    - astor
+    - click
+    - flask >=2.2
+    - flask-caching
+    - marko
+    - matplotlib-base
+    - nodejs >=16.15.1a4
+    - numpy
+    - psutil
+    - pyngrok
+    - requests
+    - scikit-learn
+    - scipy
+    - waitress
+    # Not listed upstream but required
+    - six
+
+tests:
+  - python:
+      imports:
+        - kangas
+        - kangas.cli
+        - kangas.server
+        - kangas.datatypes
+      pip_check: false
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - backend/tests
+    requirements:
+      run:
+        - pandas <2.1.0
+        - pip
+        - pytest
+        - python ${{ python_min }}.*
+    script:
+      - kangas --help
+      - pytest -vvv --capture=tee-sys backend/tests
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Python API for logging large tables of data with visual interface for performing complex queries
+  homepage: https://github.com/comet-ml/kangas
+  documentation: https://github.com/comet-ml/kangas/wiki
+
+extra:
+  recipe-maintainers:
+    - thewchan
